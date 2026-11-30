@@ -5,6 +5,7 @@
   "description": "aLLMende: first UI/UX demo",
   "main": "electron/main.js",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "electron .",
     "icons": "uv run --with pillow python scripts/make_icons.py",

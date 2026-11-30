@@ -38,3 +38,7 @@ just dist         # build an installer for this system into dist/ (also needs uv
 ```
 
 `just dist` builds for the system it runs on. The GitHub workflow in `.github/workflows/build.yml` builds the installers for all three systems.
+
+## License
+
+[GPL-3.0-or-later](LICENSE)
