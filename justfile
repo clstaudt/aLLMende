@@ -26,9 +26,14 @@ test-tray: _deps
 dist: _deps
     npm run dist
 
-# Redraw the icons: perched (default) or geometric
-icons variant="perched":
-    uv run --with pillow python scripts/make_icons.py {{variant}}
+# Redraw the icons from the vector parrot in assets/parrot.svg
+icons:
+    uv run --with pillow python scripts/make_icons.py
+
+# Trace the parrot artwork into assets/parrot.svg, then redraw the icons
+trace-parrot:
+    uv run --with pillow --with numpy --with scipy --with potracer python scripts/trace_parrot.py
+    just icons
 
 # Retake the README screenshots in docs/
 screenshots: _deps

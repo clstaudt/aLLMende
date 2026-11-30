@@ -61,7 +61,7 @@ The window is an ordinary window there: close it and the app stays in the tray, 
 | `just test-tray` | Check that the window folds into the icon and comes back |
 | `just dist` | Build an installer for this system into `dist/` (needs [uv](https://docs.astral.sh/uv/)) |
 | `just screenshots` | Retake the screenshots in this README |
-| `just icons` | Redraw the icons |
+| `just icons` | Redraw the icons from the vector parrot |
 
 The [build workflow](.github/workflows/build.yml) checks the app and builds installers for macOS, Windows and Linux on every push.
 
