@@ -154,7 +154,7 @@ async function refresh() {
   try {
     await coreRequest('POST', '/api/signals', {
       idle_seconds: powerMonitor.getSystemIdleTime(),
-      on_battery: powerMonitor.isOnBatteryPower(),
+      on_battery: SNAPSHOT ? false : powerMonitor.isOnBatteryPower(), // screenshots: always on power
     });
     lastState = await coreRequest('GET', '/api/state');
   } catch (err) {
