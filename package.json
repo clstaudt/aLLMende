@@ -1,0 +1,51 @@
+{
+  "name": "allmende",
+  "productName": "aLLMende",
+  "version": "0.0.1",
+  "description": "aLLMende: first UI/UX demo",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "uv run --with pillow python scripts/make_icons.py",
+    "build:core": "uv run --python 3.12 --with pyinstaller pyinstaller --onefile --clean --noconfirm --name allmende-node --distpath core/dist --workpath core/build --specpath core/build core/allmende_node.py",
+    "dist": "npm run build:core && electron-builder --publish never",
+    "dist:dir": "npm run build:core && electron-builder --dir --publish never"
+  },
+  "build": {
+    "appId": "org.allmende.demo",
+    "productName": "aLLMende",
+    "files": [
+      "electron/**/*",
+      "ui/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "core/dist",
+        "to": "core",
+        "filter": ["allmende-node", "allmende-node.exe"]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["dmg"],
+      "identity": null,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}

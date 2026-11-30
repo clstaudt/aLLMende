@@ -1,0 +1,44 @@
+# Checks the tray behaviour and builds the installer on macOS, Windows and Linux.
+# Each platform builds on its own runner: PyInstaller does not cross-compile.
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - uses: extractions/setup-just@v3
+
+      - name: Linux libraries for Electron and a virtual display
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgbm1 libnss3 libasound2t64
+
+      - name: Check that the window folds into the tray icon and comes back
+        run: ${{ runner.os == 'Linux' && 'xvfb-run -a just test-tray' || 'just test-tray' }}
+
+      - name: Build the installer
+        run: just dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aLLMende-${{ runner.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+            dist/*.AppImage
+          if-no-files-found: error
