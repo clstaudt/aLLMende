@@ -1,4 +1,4 @@
-# aLLMende
+![aLLMende](docs/banner.jpg)
 
 This is a first UI/UX demo of the aLLMende desktop app. It shows how the app looks and behaves; everything behind the interface is simulated.
 
