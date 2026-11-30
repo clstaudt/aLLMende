@@ -20,6 +20,7 @@ import random
 import re
 import secrets
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -497,10 +498,19 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
 
+class LocalServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer looks up the host's full DNS name here, which can stall for many
+        # seconds where DNS is slow (it did on GitHub's macOS runners). A server that
+        # only listens on 127.0.0.1 has no use for that name.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "localhost", self.server_address[1]
+
+
 def bind(port: int) -> ThreadingHTTPServer:
     for candidate in range(port, port + 10):
         try:
-            return ThreadingHTTPServer(("127.0.0.1", candidate), Handler)
+            return LocalServer(("127.0.0.1", candidate), Handler)
         except OSError:
             continue
     raise SystemExit(f"no free port between {port} and {port + 9}")
