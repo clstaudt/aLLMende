@@ -30,5 +30,9 @@ dist: _deps
 icons variant="perched":
     uv run --with pillow python scripts/make_icons.py {{variant}}
 
+# Retake the README screenshots in docs/
+screenshots: _deps
+    uv run --with pillow python scripts/make_screenshots.py
+
 _deps:
     npm install --no-audit --no-fund --loglevel=error

@@ -101,6 +101,9 @@ def _windows_memory() -> int:
 def machine_info() -> dict:
     """Name, chip and memory of this machine, shown in the app."""
     system = platform.system()
+    if os.environ.get("ALLMENDE_MACHINE"):  # "name|spec", for screenshots
+        name, _, spec = os.environ["ALLMENDE_MACHINE"].partition("|")
+        return {"name": name, "spec": spec, "os": system}
     name = socket.gethostname().split(".")[0]
     chip = platform.processor() or platform.machine()
     memory = 0

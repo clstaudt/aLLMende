@@ -23,7 +23,7 @@ const POLL_MS = 2000;
 const POPOVER = { width: 380, height: 620 };
 
 // Developer option: --snapshot=<file.png> [--view=main|settings] [--tab=pool|models|fair]
-// renders the popover once, saves a screenshot and quits.
+// [--theme=light|dark] renders the popover once, saves a screenshot and quits.
 const argValue = (name) => {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
   return hit ? hit.slice(name.length + 3) : null;
@@ -92,7 +92,14 @@ function startCore() {
   coreError = null;
   const { cmd, args } = command;
   const proc = spawn(cmd, [...args, '--data-dir', app.getPath('userData'), '--exit-on-stdin-close'], {
-    env: { ...process.env, ALLMENDE_TOKEN: TOKEN, PYTHONUNBUFFERED: '1', PYTHONIOENCODING: 'utf-8' },
+    env: {
+      ...process.env,
+      ALLMENDE_TOKEN: TOKEN,
+      PYTHONUNBUFFERED: '1',
+      PYTHONIOENCODING: 'utf-8',
+      // Screenshots show a made-up machine, not the one they were taken on.
+      ...(SNAPSHOT && !process.env.ALLMENDE_MACHINE ? { ALLMENDE_MACHINE: 'MacBook Pro|Apple M4 Pro · 48 GB' } : {}),
+    },
     stdio: ['pipe', 'pipe', 'pipe'],
     windowsHide: true,
   });
@@ -491,6 +498,7 @@ app.on('second-instance', () => showPopover());
 
 app.whenReady().then(() => {
   if (IS_WIN) app.setAppUserModelId('org.allmende.demo');
+  if (SNAPSHOT && argValue('theme')) nativeTheme.themeSource = argValue('theme');
   if (IS_MAC && app.dock) app.dock.hide(); // a menu bar app: no Dock icon
   registerIpc();
   createTray();
