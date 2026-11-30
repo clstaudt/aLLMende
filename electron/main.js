@@ -275,6 +275,7 @@ function createPopover() {
     skipTaskbar: !IS_LINUX,
     alwaysOnTop: !IS_LINUX,
     title: 'aLLMende',
+    ...(IS_MAC ? {} : { icon: path.join(ROOT, 'assets', 'app-icon.png') }), // taskbar and window switcher
     useContentSize: true,
     backgroundColor: IS_MAC ? '#00000000' : nativeTheme.shouldUseDarkColors ? '#1c1c1e' : '#f5f5f4',
     ...(IS_MAC ? { vibrancy: 'popover', visualEffectState: 'active', transparent: true } : {}),

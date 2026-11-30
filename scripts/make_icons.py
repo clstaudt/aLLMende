@@ -20,10 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PARROT = ROOT / "assets" / "parrot.svg"
 TRAY = ROOT / "assets" / "tray"
 APP_ICON = ROOT / "build" / "icon.png"
+WINDOW_ICON = ROOT / "assets" / "app-icon.png"  # window and taskbar icon on Windows and Linux
 INDEX_HTML = ROOT / "ui" / "index.html"
 
 TRAY_PT = 18  # menu bar items are drawn on an 18 pt canvas
-FIT = 29 / 32  # the parrot's height as a share of the tray canvas
+FIT = 0.98  # the parrot's height as a share of the tray canvas
 OUTLINE = 1.0  # line width of the offline outline, in points
 SS = 8  # supersampling for smooth edges
 CLEAR = (0, 0, 0, 0)
@@ -152,6 +153,7 @@ def app_icon():
     img.paste(art, (0, 0), tile_mask)
     APP_ICON.parent.mkdir(parents=True, exist_ok=True)
     img.save(APP_ICON)
+    img.resize((256, 256), Image.LANCZOS).save(WINDOW_ICON)
 
 
 # --- logo ---------------------------------------------------------------------------------
@@ -172,4 +174,4 @@ if __name__ == "__main__":
     tray_icons()
     app_icon()
     logo()
-    print("wrote assets/tray/*.png, build/icon.png and the logo in ui/index.html")
+    print("wrote assets/tray/*.png, build/icon.png, assets/app-icon.png and the logo in ui/index.html")

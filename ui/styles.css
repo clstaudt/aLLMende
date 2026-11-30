@@ -76,15 +76,15 @@ svg { display: block; }
 }
 
 .logo {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex: none;
   display: grid;
   place-items: center;
   color: var(--text);
 }
 
-.logo svg { width: 28px; height: 28px; }
+.logo svg { width: 32px; height: 32px; }
 .title { flex: 1; min-width: 0; }
 .name { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
 
